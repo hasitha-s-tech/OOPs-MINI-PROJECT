@@ -1,0 +1,126 @@
+Aim:
+To design and implement a simple task assignment system using Object-Oriented Programming (OOP) principles in Java, where team members are assigned tasks based on their roles and availability.
+
+Algorithm:
+- Define Classes:
+- Task: Represents a task with title, description, and status.
+- TeamMember: Represents a team member with name, role, and assigned tasks.
+- TaskManager: Handles task assignment and display logic.
+- Create Objects:
+- Instantiate multiple TeamMember and Task objects.
+- Assign Tasks:
+- Assign tasks to team members based on their role or availability.
+- Display Assigned Tasks:
+- Print out each team member’s assigned tasks.
+
+Program:
+import java.util.*;
+
+class Task {
+    private String title;
+    private String description;
+    private boolean isCompleted;
+
+    public Task(String title, String description) {
+        this.title = title;
+        this.description = description;
+        this.isCompleted = false;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void markCompleted() {
+        isCompleted = true;
+    }
+
+    public String toString() {
+        return title + " - " + (isCompleted ? "Completed" : "Pending");
+    }
+}
+
+class TeamMember {
+    private String name;
+    private String role;
+    private List<Task> assignedTasks;
+
+    public TeamMember(String name, String role) {
+        this.name = name;
+        this.role = role;
+        this.assignedTasks = new ArrayList<>();
+    }
+
+    public void assignTask(Task task) {
+        assignedTasks.add(task);
+    }
+
+    public void displayTasks() {
+        System.out.println("Tasks for " + name + " (" + role + "):");
+        for (Task task : assignedTasks) {
+            System.out.println("  - " + task);
+        }
+        System.out.println();
+    }
+}
+
+class TaskManager {
+    private List<TeamMember> team;
+
+    public TaskManager() {
+        team = new ArrayList<>();
+    }
+
+    public void addMember(TeamMember member) {
+        team.add(member);
+    }
+
+    public void assignTaskToRole(Task task, String role) {
+        for (TeamMember member : team) {
+            if (member.role.equalsIgnoreCase(role)) {
+                member.assignTask(task);
+                break;
+            }
+        }
+    }
+
+    public void showAllTasks() {
+        for (TeamMember member : team) {
+            member.displayTasks();
+        }
+    }
+}
+
+public class TaskAssignmentPlatform {
+    public static void main(String[] args) {
+        TaskManager manager = new TaskManager();
+
+        TeamMember alice = new TeamMember("Alice", "Developer");
+        TeamMember bob = new TeamMember("Bob", "Tester");
+        TeamMember carol = new TeamMember("Carol", "Designer");
+
+        manager.addMember(alice);
+        manager.addMember(bob);
+        manager.addMember(carol);
+
+        Task t1 = new Task("Build Login Page", "Create UI and backend for login");
+        Task t2 = new Task("Test Signup Flow", "Write test cases for signup");
+        Task t3 = new Task("Design Dashboard", "Create dashboard layout");
+
+        manager.assignTaskToRole(t1, "Developer");
+        manager.assignTaskToRole(t2, "Tester");
+        manager.assignTaskToRole(t3, "Designer");
+
+        manager.showAllTasks();
+    }
+}
+
+Output:
+Tasks for Alice (Developer):
+  - Build Login Page - Pending
+
+Tasks for Bob (Tester):
+  - Test Signup Flow - Pending
+
+Tasks for Carol (Designer):
+  - Design Dashboard - Pending
